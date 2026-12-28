@@ -1,17 +1,18 @@
 // One world, two states: the code holding still (k = 0) and her (k = 1). Everything between is krama.
 import * as THREE from 'three';
 import { read } from './read.js';
+export { THREE };
 THREE.ColorManagement.enabled = false;
 export const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]calm\b/.test(location.search);
 const { min, max, sin, cos, PI, floor, abs, hypot } = Math;
 const clamp = (x, a = 0, b = 1) => min(b, max(a, x)), lerp = (a, b, t) => a + (b - a) * t, damp = (a, b, k, dt) => lerp(a, b, 1 - Math.exp(-k * dt)), smooth = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 export const CELL = .054, YC = new THREE.Vector3(0, .84, .55); // module size, centre of the yantra
-const NOISE = `float h31(vec3 p){ p=fract(p*.1031); p+=dot(p,p.zyx+31.32); return fract((p.x+p.y)*p.z); }
+export const NOISE = `float h31(vec3 p){ p=fract(p*.1031); p+=dot(p,p.zyx+31.32); return fract((p.x+p.y)*p.z); }
 float vn(vec3 p){ vec3 i=floor(p),f=fract(p); f=f*f*(3.-2.*f); return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z); }
 float fbm(vec3 p){ float a=.5,s=0.; for(int i=0;i<4;i++){ s+=a*vn(p); p=p*2.03+vec3(1.7,9.2,3.1); a*=.5; } return s; }`;
-const TOUCH = `uniform vec4 T[6]; uniform float asp; float touched(vec4 c){ vec2 q=c.xy/c.w; q.x*=asp; float s=0.; for(int i=0;i<6;i++){ vec2 d=q-T[i].xy; s+=T[i].w*exp(-dot(d,d)/(T[i].z*T[i].z)); } return min(s,1.); }`;
+export const TOUCH = `uniform vec4 T[6]; uniform float asp; float touched(vec4 c){ vec2 q=c.xy/c.w; q.x*=asp; float s=0.; for(int i=0;i<6;i++){ vec2 d=q-T[i].xy; s+=T[i].w*exp(-dot(d,d)/(T[i].z*T[i].z)); } return min(s,1.); }`;
 // she breathes, and her head follows you
-const MOVE = `uniform vec3 neck,turn; uniform float breath; vec3 rot(vec3 p,vec3 a){ float c=cos(a.x),s=sin(a.x); p=vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z); c=cos(a.y);s=sin(a.y); p=vec3(p.x,c*p.y-s*p.z,s*p.y+c*p.z); c=cos(a.z);s=sin(a.z); return vec3(c*p.x-s*p.y,s*p.x+c*p.y,p.z); }
+export const MOVE = `uniform vec3 neck,turn; uniform float breath; vec3 rot(vec3 p,vec3 a){ float c=cos(a.x),s=sin(a.x); p=vec3(c*p.x+s*p.z,p.y,-s*p.x+c*p.z); c=cos(a.y);s=sin(a.y); p=vec3(p.x,c*p.y-s*p.z,s*p.y+c*p.z); c=cos(a.z);s=sin(a.z); return vec3(c*p.x-s*p.y,s*p.x+c*p.y,p.z); }
 void alive(inout vec3 p,inout vec3 n,float hd){ float b=smoothstep(.45,.9,p.y)*(1.-smoothstep(1.05,1.4,p.y))*(1.-hd); p+=n*b*breath*.012; p.y+=breath*.008*smoothstep(.4,1.2,p.y); vec3 a=turn*hd; p=neck+rot(p-neck,a); n=rot(n,a); }`;
 // one lamp from the front left, one violet edge from behind right
 const LIGHT = `uniform float hum,time; vec3 lit(vec3 n,vec3 v,float ao,float m,float y){
@@ -22,11 +23,14 @@ const LIGHT = `uniform float hum,time; vec3 lit(vec3 n,vec3 v,float ao,float m,f
   return o*(1.+hum*(.30+.55*pow(.5+.5*sin(y*7.-time*5.),3.))); }`;
 export class World {
   static async open(canvas) { const w = new World(); await w.init(canvas); return w; }
-  async init(canvas) {
+  start(canvas) {
     const r = this.r = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' }), gl = this.gl = r.getContext();
     const dbg = gl.getExtension('WEBGL_debug_renderer_info'); if (dbg && /swiftshader|llvmpipe|basic render/i.test(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) && !/[?&]force\b/.test(location.search)) throw Error('no graphics hardware');
     if (!r.extensions.has('EXT_color_buffer_float') && !r.extensions.has('EXT_color_buffer_half_float')) throw Error('float targets unavailable');
     r.outputColorSpace = THREE.LinearSRGBColorSpace; r.autoClear = false;
+  }
+  async init(canvas) {
+    this.start(canvas);
     const g = p => fetch((document.documentElement.dataset.base || '') + '/data/' + p).then(q => { if (!q.ok) throw Error(p); return q; });
     const [fig, code, body, light] = await Promise.all([g('figure.json').then(q => q.json()), g('code.json').then(q => q.json()), g('body.bin').then(q => q.arrayBuffer()), g('light.bin').then(q => q.arrayBuffer())]);
     this.M = code.rows.map(s => [...s].map(Number)); this.n = this.M.length; this.HALF = (this.n + 8) * CELL / 2;
@@ -132,7 +136,7 @@ export class World {
   }
   // where the middle of the picture sits, so words never cover it
   frame() {
-    this.free ??= [.08, .6]; const v = this.view, wide = this.wide, cy = lerp(YC.y, .90, v), need = lerp(4.5, 4.42, v), needW = lerp(4.25, 3.0, v), box = wide ? { x: .60, y: .5, w: .62, h: .97 } : { x: .5, y: (this.free[0] + this.free[1]) / 2, w: .97, h: this.free[1] - this.free[0] };
+    this.free ??= [.08, .6]; const v = this.view, wide = this.wide, cy = lerp(YC.y, .90, v), need = lerp(4.5, 4.42, v), needW = lerp(4.25, 3.0, v), L = this.free[2] ?? .36, box = wide ? { x: (1 + L) / 2 - .004, y: .5, w: 1 - L - .015, h: .97 } : { x: .5, y: (this.free[0] + this.free[1]) / 2, w: .97, h: this.free[1] - this.free[0] };
     const tan = Math.tan(this.cam.fov * PI / 360), dist = max(need / box.h, needW / box.w / this.asp) / 2 / tan; const y = this.yaw + this.idle, p = this.pitch; const f = lerp(.30, 1, v); this.cam.position.set(sin(y * f) * dist, cy + sin(.13 * v + p) * dist, cos(y * f) * dist + YC.z * (1 - v)); this.cam.lookAt(0, cy, YC.z * (1 - v)); this.cam.aspect = this.asp; this.cam.setViewOffset(this.w, this.h, (.5 - box.x) * this.w, (.5 - box.y) * this.h, this.w, this.h); this.cam.updateMatrixWorld(); this.ctr = [(box.x * 2 - 1) * this.asp, 1 - box.y * 2];
   }
   step(dt) {

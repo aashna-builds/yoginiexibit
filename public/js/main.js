@@ -11,7 +11,7 @@ const sound = { on: false, toggle() { this.on = !this.on; $('#sound').textConten
 $('#sound').onclick = () => sound.toggle();
 
 // on a phone the picture takes exactly the space the words leave free
-const fit = () => { if (!w) return; const h = innerHeight, home = root.dataset.at === 'home', el = home ? $('#home h1') : root.classList.contains('ended') ? $('#ending') : $('#deck'); w.want = [home ? .07 : .10, Math.max(.36, el.getBoundingClientRect().top / h - .012)]; };
+const fit = () => { if (!w) return; const h = innerHeight, home = root.dataset.at === 'home', el = home ? $('#home h1') : root.classList.contains('ended') ? $('#ending') : $('#deck'); const words = home ? [$('#home h1'), $('#home .lead')] : root.classList.contains('ended') ? [$('#ending')] : [$('#deck'), $('#who')]; w.want = [home ? .07 : .10, Math.max(.36, el.getBoundingClientRect().top / h - .012), Math.max(...words.map(e => e.getBoundingClientRect().right)) / innerWidth + .01]; };
 const at = p => { root.dataset.at = p; if (w) w.at = p; $('#world').setAttribute('aria-label', p === 'home' ? W.ui.code_alt : W.ui.figure_alt); };
 function show(s) { step = s; root.dataset.step = s; for (const b of document.querySelectorAll('#steps button')) b.dataset.step === s ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'); for (const e of document.querySelectorAll('.step')) e.classList.toggle('on', e.dataset.for === s); }
 const run = (to, secs) => { if (calm) { w.k = to; play = null; $('#krama').value = to * 1000; } else play = { from: w.k, to, t: 0, d: Math.max(.6, secs * Math.abs(to - w.k)) }; };
@@ -43,6 +43,6 @@ if (root.classList.contains('js')) try {
     if (play) { play.t += dt / play.d; const e = Math.min(1, play.t); w.k = play.from + (play.to - play.from) * e; if (e >= 1) play = null; $('#krama').value = w.k * 1000; }
     if (step === 'mantra' && !done) { hold = Math.max(0, Math.min(1, hold + (holding ? dt / 2.4 : -dt / 1.2))); nm.style.setProperty('--hold', hold); if (hold >= 1) complete(); } w.humWant = step === 'mantra' ? (done ? .25 : hold) : 0; sound.set(w.humWant);
     if (w.lens != null) { w.lens += dt / 1.3; w.U.scan.value = w.HALF * (1.1 - 2.2 * w.lens); } else w.U.scan.value = 9;
-    fit(); w.free ??= w.want; for (const i of [0, 1]) w.free[i] += (w.want[i] - w.free[i]) * (calm ? 1 : 1 - Math.exp(-dt * 3)); w.step(dt); w.draw(); if (raw < .2 && seen++ > 40) { slow = slow * .96 + raw * .04; if (seen > 160 && slow > .030 && w.q > .55) { w.q *= .8; w.size(); seen = 60; slow = .016; } } };
+    fit(); w.free ??= w.want.slice(); for (const i of [0, 1, 2]) w.free[i] += (w.want[i] - w.free[i]) * (calm ? 1 : 1 - Math.exp(-dt * 3)); w.step(dt); w.draw(); if (raw < .2 && seen++ > 40) { slow = slow * .96 + raw * .04; if (seen > 160 && slow > .030 && w.q > .55) { w.q *= .8; w.size(); seen = 60; slow = .016; } } };
   requestAnimationFrame(loop); window.__w = w;
 } catch (e) { still(e.message); }

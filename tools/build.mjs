@@ -15,9 +15,11 @@ export async function build({ wifi = false, port = 4340, site = process.env.YANT
   writeFileSync(here(out + '/stills/yantra.svg'), svg(M));
   const w = JSON.parse(readFileSync(here('../words.json'), 'utf8')), T = readFileSync(here('./page.html'), 'utf8');
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-  for (const page of ['home', 'yogini']) {
-    const get = k => k === 'page' ? page : k === 'base' ? root : k === 'phone' ? (wifi ? w.home.phone_hint : '') : k === 'pagetitle' ? (page === 'home' ? w.site_title : w.yogini.name) : k.split('.').reduce((o, q) => o?.[q], w) ?? '';
-    writeFileSync(here(page === 'home' ? out + '/index.html' : out + '/y/1/index.html'), T.replace('{{NOTES}}', w.about.notes.map(n => `<li>${esc(n)}</li>`).join('')).replace('{{WORDS}}', JSON.stringify(w).replace(/</g, '\\u003c')).replace(/\{\{([\w.]+)\}\}/g, (_, k) => esc(get(k))));
+  const C = readFileSync(here('./circle.html'), 'utf8'); mkdirSync(here(out + '/circle'), { recursive: true });
+  for (const page of ['home', 'yogini', 'circle']) {
+    const ring = page === 'circle', notes = ring ? w.circle.notes : w.about.notes;
+    const get = k => k === 'page' ? page : k === 'base' ? root : k === 'phone' ? (wifi ? w.home.phone_hint : '') : k === 'pagetitle' ? (page === 'home' ? w.site_title : ring ? w.circle.title : w.yogini.name) : k.split('.').reduce((o, q) => o?.[q], w) ?? '';
+    writeFileSync(here(page === 'home' ? out + '/index.html' : ring ? out + '/circle/index.html' : out + '/y/1/index.html'), (ring ? C : T).replace('{{NOTES}}', notes.map(n => `<li>${esc(n)}</li>`).join('')).replace('{{WORDS}}', JSON.stringify(w).replace(/</g, '\\u003c')).replace(/\{\{([\w.]+)\}\}/g, (_, k) => esc(get(k))));
   }
 }
 function svg(M) { // the still version, for browsers without 3D

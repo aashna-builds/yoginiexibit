@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-page="circle" data-base="{{base}}">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{circle.title}}</title><meta name="theme-color" content="#03050c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%2303050c'/%3E%3Ccircle cx='4' cy='4' r='1.3' fill='%23ffb02e'/%3E%3Ccircle cx='4' cy='4' r='3' fill='none' stroke='%238f86ff' stroke-width='.7' stroke-dasharray='.8 .5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="{{base}}/css/site.css"><link rel="stylesheet" href="{{base}}/css/circle.css">
+<script type="importmap">{"imports":{"three":"{{base}}/vendor/three.module.js"}}</script>
+<script>if(!/[?&]still\b/.test(location.search))document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<canvas id="world" role="img" aria-label="{{circle.alt}}"></canvas>
+<div id="shade"></div>
+<header><a id="back" href="{{base}}/">{{ui.back}}</a><button id="sound" aria-pressed="false">{{ui.sound_off}}</button></header>
+<main>
+  <section id="her">
+    <div id="who"><h1>{{circle.title}}</h1><p class="deva" lang="sa">{{circle.devanagari}}</p><p class="lead">{{circle.lead}}</p><p class="act live"><button id="walk" class="quiet">{{circle.walk}}</button></p></div>
+    <img class="flat" src="{{base}}/stills/circle.jpg" alt="{{circle.alt}}">
+    <p class="flat"><a class="key" href="{{base}}/y/1/">{{circle.open_hers}}</a></p>
+    <div id="deck">
+      <div id="steps" role="group" aria-label="Mantra, yantra, tantra">
+        <button data-step="mantra" aria-pressed="false"><b>{{steps.mantra.word}}</b><span>{{steps.mantra.pair}}</span></button>
+        <button data-step="yantra" aria-pressed="false"><b>{{steps.yantra.word}}</b><span>{{steps.yantra.pair}}</span></button>
+        <button data-step="tantra" aria-pressed="false"><b>{{steps.tantra.word}}</b><span>{{steps.tantra.pair}}</span></button>
+      </div>
+      <div class="step" data-for="drift"><p class="live">{{circle.drift}}</p></div>
+      <div class="step" data-for="mantra"><h2 class="flat">{{steps.mantra.word}}, {{steps.mantra.pair}}</h2><p id="mtext" aria-live="polite">{{circle.mantra}}</p><button id="name" class="live"><i></i><b>{{circle.mantra_button}}</b><span>{{steps.mantra.control}}</span></button></div>
+      <div class="step" data-for="yantra"><h2 class="flat">{{steps.yantra.word}}, {{steps.yantra.pair}}</h2><p>{{circle.yantra}}</p><p class="note">{{circle.yantra_note}}</p></div>
+      <div class="step" data-for="tantra"><h2 class="flat">{{steps.tantra.word}}, {{steps.tantra.pair}}</h2><p>{{circle.tantra}}</p><label class="live">{{circle.tantra_control}}<input id="krama" type="range" min="0" max="650" value="0"></label></div>
+    </div>
+    <div id="card" role="group" aria-labelledby="cname" hidden>
+      <p class="note" id="ccount"></p><h2 id="cname" tabindex="-1"></h2><p class="deva" id="cdeva" lang="sa"></p><p id="ctext"></p>
+      <p id="cact"><a id="copen" class="key" href="{{base}}/y/1/">{{circle.open_hers}}</a><button id="cprev" class="quiet">{{circle.prev}}</button><button id="cnext" class="quiet">{{circle.next}}</button><button id="cclose" class="quiet">{{circle.close}}</button></p>
+    </div>
+  </section>
+  <a id="tag" class="live" href="{{base}}/y/1/">{{yogini.name}}</a>
+  <details id="about"><summary>{{circle.about_open}}</summary><ul>{{NOTES}}</ul></details>
+</main>
+<script type="application/json" id="words">{{WORDS}}</script>
+<script type="module" src="{{base}}/js/circle.js"></script>
+</body>
+</html>
