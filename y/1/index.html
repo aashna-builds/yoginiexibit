@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-page="yogini" data-base="/yoginiexibit">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Śrī Aiṅgiṇī</title><meta name="theme-color" content="#03050c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%2303050c'/%3E%3Cpath d='M1 1h2v2H1zM5 1h2v2H5zM1 5h2v2H1zM5 5h1v1H5z' fill='%23ffb02e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/yoginiexibit/css/site.css">
+<script type="importmap">{"imports":{"three":"/yoginiexibit/vendor/three.module.js"}}</script>
+<script>if(!/[?&]still\b/.test(location.search))document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<canvas id="world" role="img" aria-label=""></canvas>
+<div id="shade"></div>
+<header><a id="back" href="/yoginiexibit/">The yantra</a><button id="sound" aria-pressed="false">Sound off</button></header>
+<main>
+  <section id="home">
+    <h1>Only the yantra remains</h1>
+    <p class="lead">This drawing is a working code. Scan it, and a yogini appears.</p>
+    <p class="act"><button id="scan" class="key">Scan it here</button><a class="flat key" href="/yoginiexibit/y/1/">Open her page</a></p>
+    <p class="note" id="phone">Or point a phone camera at it.</p>
+    <p class="note">A new drawing, not a traditional yantra.</p>
+    <p id="status" role="status" aria-live="polite"></p>
+    <img class="flat" src="/yoginiexibit/stills/yantra.svg" alt="A square code of amber light inside two rings of lotus petals and a ring of sixty-four small lamps.">
+  </section>
+  <section id="her">
+    <div id="who"><h1>Śrī Aiṅgiṇī</h1><p class="deva" lang="sa">श्री ऐङ्गिणी</p><p class="note">Yogini temple, Bhedaghat, Madhya Pradesh<br>Spelling likely, not confirmed.</p></div>
+    <img class="flat" src="/yoginiexibit/stills/her.jpg" alt="A seated elephant-headed goddess drawn in dashes of amber light. She wears a tall crown, a bodice and a long pleated skirt. One leg is folded, one rests on a small lotus. Both hands are open and empty.">
+    <div id="deck">
+      <div id="steps" role="group" aria-label="Yantra, tantra, mantra">
+        <button data-step="yantra"><b>Yantra</b><span>Dharma</span></button>
+        <button data-step="tantra"><b>Tantra</b><span>Krama</span></button>
+        <button data-step="mantra"><b>Mantra</b><span>Karma</span></button>
+      </div>
+      <div class="step" data-for="yantra"><h2 class="flat">Yantra, Dharma</h2><p class="gloss">A device that holds, a diagram. What is established.</p><p class="live">The code holds still. Press into it: it gives, then returns to its place.</p><button id="again" class="key" hidden>Call her back</button></div>
+      <div class="step" data-for="tantra"><h2 class="flat">Tantra, Krama</h2><p class="gloss">A loom, a warp. Step, order, succession.</p><p class="live">The light leaves in order, from her feet to her crown. Draw her as slowly as you like.</p><label class="live">Draw her<input id="krama" type="range" min="0" max="1000" value="0"></label></div>
+      <div class="step" data-for="mantra"><h2 class="flat">Mantra, Karma</h2><p class="gloss">An instrument of thought, a sacred utterance. An act.</p><p id="mtext" class="live" aria-live="polite">Press and hold her name. What you do leaves a mark.</p><button id="name" class="live"><i></i><b>Śrī Aiṅgiṇī</b><span>Press and hold</span></button><button id="release" class="key" hidden>Let her go</button></div>
+    </div>
+    <div id="ending" class="flatshow" aria-live="polite"><p class="line">Only the yantra remains.</p><p class="note"><i lang="sa-Latn">yantraṃ tiṣṭhati kevalam</i><br>A scripture quoted in Abhinavagupta’s Tantrāloka, 13.231</p></div>
+  </section>
+  <details id="about"><summary>About this drawing</summary><ul><li>This yantra is a new drawing, made for this page. We have not found a traditional yantra for her.</li><li>Reading yantra, tantra and mantra as dharma, krama and karma is our interpretation, not a teaching we found in a text.</li><li>Her figure is a new drawing too. A secondary source describes an elephant-headed yogini at Bhedaghat. We have not checked what she held, so her hands are empty. Her dress and ornaments are ours.</li><li>Some scholars treat the elephant-headed yogini as a goddess in her own right, not as a female Ganesha.</li><li>“Only the yantra remains” comes from a scripture that Abhinavagupta quotes in the Tantrāloka. The fuller line says: at that very moment he is freed; only the yantra remains. Yantra there probably means the body, as a machine. That is a reading, not a certainty.</li><li>The sixty-four lamps borrow an image from Tantrāloka 29.54, a garland of lamps. The number is worked out from eight by eight. The ring is not a plan of the temple.</li><li>Draft, translation unchecked: Tantrāloka 26.22 says a mantra that exists only as writing is without power. So this printed code is not a living mantra, and we use only her name.</li><li>All words here are drafts for Anushray Singh.</li></ul></details>
+</main>
+<script type="application/json" id="words">{"_read_me":"Every word on the site lives here. All drafts for Anushray. Edit, then restart: node serve.mjs","site_title":"Only the yantra remains","home":{"title":"Only the yantra remains","lead":"This drawing is a working code. Scan it, and a yogini appears.","scan":"Scan it here","phone_hint":"Or point a phone camera at it.","scanning":"Reading the squares","read_ok":"Read. She is coming.","read_fail":"The code was still moving. Try again.","open_link":"Open her page","note":"A new drawing, not a traditional yantra."},"yogini":{"name":"Śrī Aiṅgiṇī","devanagari":"श्री ऐङ्गिणी","spelling":"Spelling likely, not confirmed.","place":"Yogini temple, Bhedaghat, Madhya Pradesh"},"steps":{"yantra":{"word":"Yantra","pair":"Dharma","gloss":"A device that holds, a diagram. What is established.","text":"The code holds still. Press into it: it gives, then returns to its place."},"tantra":{"word":"Tantra","pair":"Krama","gloss":"A loom, a warp. Step, order, succession.","text":"The light leaves in order, from her feet to her crown. Draw her as slowly as you like.","control":"Draw her"},"mantra":{"word":"Mantra","pair":"Karma","gloss":"An instrument of thought, a sacred utterance. An act.","text":"Press and hold her name. What you do leaves a mark.","control":"Press and hold","done":"One lamp of sixty-four is lit. It stays lit on this device.","release":"Let her go"}},"ending":{"line":"Only the yantra remains.","sanskrit":"yantraṃ tiṣṭhati kevalam","source":"A scripture quoted in Abhinavagupta’s Tantrāloka, 13.231","again":"Call her back"},"about":{"open":"About this drawing","close":"Close","notes":["This yantra is a new drawing, made for this page. We have not found a traditional yantra for her.","Reading yantra, tantra and mantra as dharma, krama and karma is our interpretation, not a teaching we found in a text.","Her figure is a new drawing too. A secondary source describes an elephant-headed yogini at Bhedaghat. We have not checked what she held, so her hands are empty. Her dress and ornaments are ours.","Some scholars treat the elephant-headed yogini as a goddess in her own right, not as a female Ganesha.","“Only the yantra remains” comes from a scripture that Abhinavagupta quotes in the Tantrāloka. The fuller line says: at that very moment he is freed; only the yantra remains. Yantra there probably means the body, as a machine. That is a reading, not a certainty.","The sixty-four lamps borrow an image from Tantrāloka 29.54, a garland of lamps. The number is worked out from eight by eight. The ring is not a plan of the temple.","Draft, translation unchecked: Tantrāloka 26.22 says a mantra that exists only as writing is without power. So this printed code is not a living mantra, and we use only her name.","All words here are drafts for Anushray Singh."]},"ui":{"sound_on":"Sound on","sound_off":"Sound off","back":"The yantra","figure_alt":"A seated elephant-headed goddess drawn in dashes of amber light. She wears a tall crown, a bodice and a long pleated skirt. One leg is folded, one rests on a small lotus. Both hands are open and empty.","code_alt":"A square code of amber light inside two rings of lotus petals and a ring of sixty-four small lamps."}}</script>
+<script type="module" src="/yoginiexibit/js/main.js"></script>
+</body>
+</html>
