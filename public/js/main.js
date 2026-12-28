@@ -2,6 +2,7 @@ import { World, calm } from './world.js';
 const $ = s => document.querySelector(s), root = document.documentElement, W = JSON.parse($('#words').textContent), Q = new URLSearchParams(location.search);
 const store = { get lit() { try { return localStorage.getItem('lamp-1') === '1'; } catch { return false; } }, light() { try { localStorage.setItem('lamp-1', '1'); } catch { } } };
 const still = why => { console.info('Still version:', why); root.classList.remove('js'); for (const e of document.querySelectorAll('[hidden]')) if (e.id !== 'again' && e.id !== 'release') e.hidden = false; };
+const BASE = root.dataset.base || '';
 const wait = ms => new Promise(r => setTimeout(r, ms));
 let w, step = 'yantra', play = null, holding = 0, hold = 0, done = false, dead = false;
 
@@ -27,11 +28,11 @@ $('#again').onclick = () => go('tantra');
 
 $('#scan').onclick = async () => { const s = $('#status'); $('#scan').disabled = true; s.textContent = W.home.scanning; w.yaw *= .3;
   if (!calm) { w.lens = 0; await wait(1300); } let url = null; for (let i = 0; i < 4 && !url; i++) { url = w.scan(); if (!url) await wait(350); } w.lens = null; let p; try { p = new URL(url).pathname; } catch { }
-  $('#scan').disabled = false; if (p !== '/y/1') { s.textContent = W.home.read_fail; return; } s.textContent = W.home.read_ok; await wait(calm ? 0 : 600); history.pushState({}, '', p + location.search); enter(); s.textContent = ''; };
+  $('#scan').disabled = false; if (p !== BASE + '/y/1') { s.textContent = W.home.read_fail; return; } s.textContent = W.home.read_ok; await wait(calm ? 0 : 600); history.pushState({}, '', p + location.search); enter(); s.textContent = ''; };
 function enter() { root.classList.add('world-her'); document.title = W.yogini.name; at('her'); if (calm) go('tantra'); else { show('yantra'); setTimeout(() => step === 'yantra' && !root.classList.contains('ended') && go('tantra'), 1300); } }
 function leave() { root.classList.remove('ended'); document.title = W.site_title; show('yantra'); run(0, 4); at('home'); }
-$('#back').onclick = e => { if (dead || !w) return; e.preventDefault(); history.pushState({}, '', '/' + location.search); leave(); };
-addEventListener('popstate', () => { if (w) location.pathname.startsWith('/y/1') ? enter() : leave(); });
+$('#back').onclick = e => { if (dead || !w) return; e.preventDefault(); history.pushState({}, '', BASE + '/' + location.search); leave(); };
+addEventListener('popstate', () => { if (w) location.pathname.startsWith(BASE + '/y/1') ? enter() : leave(); });
 $('#about').addEventListener('toggle', e => $('#about summary').textContent = e.target.open ? W.about.close : W.about.open); addEventListener('keydown', e => { if (e.key === 'Escape') $('#about').open = false; });
 
 if (root.classList.contains('js')) try {

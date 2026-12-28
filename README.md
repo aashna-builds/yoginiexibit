@@ -14,7 +14,7 @@ Then open http://localhost:4340/
 
 ## Change it
 - Words: `words.json`, then restart.
-- The code is redrawn at each start for the current address. For a permanent web address: `YANTRA_URL=https://your-address node tools/build.mjs`
+- The code is redrawn at each start for the current address. For the public site: `node tools/publish.mjs` makes a copy in `.publish/`, which goes to the `gh-pages` branch.
 
 ## What is and is not claimed
 - The yantra is a new drawing. No traditional yantra for this yogini was found.

@@ -27,7 +27,7 @@ export class World {
     const dbg = gl.getExtension('WEBGL_debug_renderer_info'); if (dbg && /swiftshader|llvmpipe|basic render/i.test(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) && !/[?&]force\b/.test(location.search)) throw Error('no graphics hardware');
     if (!r.extensions.has('EXT_color_buffer_float') && !r.extensions.has('EXT_color_buffer_half_float')) throw Error('float targets unavailable');
     r.outputColorSpace = THREE.LinearSRGBColorSpace; r.autoClear = false;
-    const g = p => fetch('/data/' + p).then(q => { if (!q.ok) throw Error(p); return q; });
+    const g = p => fetch((document.documentElement.dataset.base || '') + '/data/' + p).then(q => { if (!q.ok) throw Error(p); return q; });
     const [fig, code, body, light] = await Promise.all([g('figure.json').then(q => q.json()), g('code.json').then(q => q.json()), g('body.bin').then(q => q.arrayBuffer()), g('light.bin').then(q => q.arrayBuffer())]);
     this.M = code.rows.map(s => [...s].map(Number)); this.n = this.M.length; this.HALF = (this.n + 8) * CELL / 2;
     this.scene = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(26, 1, .1, 60);

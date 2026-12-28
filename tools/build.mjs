@@ -4,20 +4,20 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { networkInterfaces } from 'node:os';
 import { fileURLToPath } from 'node:url';
 const here = p => fileURLToPath(new URL(p, import.meta.url));
-export async function build({ wifi = false, port = 4340 } = {}) {
+export async function build({ wifi = false, port = 4340, site = process.env.YANTRA_URL, out = '../public' } = {}) {
   const nets = networkInterfaces(), all = Object.keys(nets).sort((a, b) => (b === 'en0') - (a === 'en0')).flatMap(k => nets[k]);
   const ip = all.find(n => n.family === 'IPv4' && !n.internal && /^(192\.168|10\.|172\.(1[6-9]|2\d|3[01])\.)/.test(n.address))?.address || 'localhost';
-  const base = process.env.YANTRA_URL || `http://${ip}:${port}`, url = base + '/y/1';
+  const base = site || `http://${ip}:${port}`, url = base + '/y/1', root = site ? new URL(site).pathname.replace(/\/$/, '') : '';
   const rows = execFileSync(here('./qr'), ['make', url]).toString().trim().split('\n').map(r => r.trim());
   const on = rows.map((r, i) => r.includes('1') ? i : -1).filter(i => i >= 0), a = on[0], b = on.at(-1), M = rows.slice(a, b + 1).map(r => r.slice(a, b + 1));
-  mkdirSync(here('../public/y/1'), { recursive: true });
-  writeFileSync(here('../public/data/code.json'), JSON.stringify({ rows: M }));
-  writeFileSync(here('../public/stills/yantra.svg'), svg(M));
+  mkdirSync(here(out + '/y/1'), { recursive: true });
+  writeFileSync(here(out + '/data/code.json'), JSON.stringify({ rows: M }));
+  writeFileSync(here(out + '/stills/yantra.svg'), svg(M));
   const w = JSON.parse(readFileSync(here('../words.json'), 'utf8')), T = readFileSync(here('./page.html'), 'utf8');
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   for (const page of ['home', 'yogini']) {
-    const get = k => k === 'page' ? page : k === 'phone' ? (wifi ? w.home.phone_hint : '') : k === 'pagetitle' ? (page === 'home' ? w.site_title : w.yogini.name) : k.split('.').reduce((o, q) => o?.[q], w) ?? '';
-    writeFileSync(here(page === 'home' ? '../public/index.html' : '../public/y/1/index.html'), T.replace('{{NOTES}}', w.about.notes.map(n => `<li>${esc(n)}</li>`).join('')).replace('{{WORDS}}', JSON.stringify(w).replace(/</g, '\\u003c')).replace(/\{\{([\w.]+)\}\}/g, (_, k) => esc(get(k))));
+    const get = k => k === 'page' ? page : k === 'base' ? root : k === 'phone' ? (wifi ? w.home.phone_hint : '') : k === 'pagetitle' ? (page === 'home' ? w.site_title : w.yogini.name) : k.split('.').reduce((o, q) => o?.[q], w) ?? '';
+    writeFileSync(here(page === 'home' ? out + '/index.html' : out + '/y/1/index.html'), T.replace('{{NOTES}}', w.about.notes.map(n => `<li>${esc(n)}</li>`).join('')).replace('{{WORDS}}', JSON.stringify(w).replace(/</g, '\\u003c')).replace(/\{\{([\w.]+)\}\}/g, (_, k) => esc(get(k))));
   }
 }
 function svg(M) { // the still version, for browsers without 3D
