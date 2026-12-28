@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" data-page="{{page}}">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{pagetitle}}</title><meta name="theme-color" content="#03050c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%2303050c'/%3E%3Cpath d='M1 1h2v2H1zM5 1h2v2H5zM1 5h2v2H1zM5 5h1v1H5z' fill='%23ffb02e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/css/site.css">
+<script type="importmap">{"imports":{"three":"/vendor/three.module.js"}}</script>
+<script>if(!/[?&]still\b/.test(location.search))document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<canvas id="world" role="img" aria-label=""></canvas>
+<div id="shade"></div>
+<header><a id="back" href="/">{{ui.back}}</a><button id="sound" aria-pressed="false">{{ui.sound_off}}</button></header>
+<main>
+  <section id="home">
+    <h1>{{home.title}}</h1>
+    <p class="lead">{{home.lead}}</p>
+    <p class="act"><button id="scan" class="key">{{home.scan}}</button><a class="flat key" href="/y/1">{{home.open_link}}</a></p>
+    <p class="note" id="phone">{{phone}}</p>
+    <p class="note">{{home.note}}</p>
+    <p id="status" role="status" aria-live="polite"></p>
+    <img class="flat" src="/stills/yantra.svg" alt="{{ui.code_alt}}">
+  </section>
+  <section id="her">
+    <div id="who"><h1>{{yogini.name}}</h1><p class="deva" lang="sa">{{yogini.devanagari}}</p><p class="note">{{yogini.place}}<br>{{yogini.spelling}}</p></div>
+    <img class="flat" src="/stills/her.jpg" alt="{{ui.figure_alt}}">
+    <div id="deck">
+      <div id="steps" role="group" aria-label="Yantra, tantra, mantra">
+        <button data-step="yantra"><b>{{steps.yantra.word}}</b><span>{{steps.yantra.pair}}</span></button>
+        <button data-step="tantra"><b>{{steps.tantra.word}}</b><span>{{steps.tantra.pair}}</span></button>
+        <button data-step="mantra"><b>{{steps.mantra.word}}</b><span>{{steps.mantra.pair}}</span></button>
+      </div>
+      <div class="step" data-for="yantra"><h2 class="flat">{{steps.yantra.word}}, {{steps.yantra.pair}}</h2><p class="gloss">{{steps.yantra.gloss}}</p><p class="live">{{steps.yantra.text}}</p><button id="again" class="key" hidden>{{ending.again}}</button></div>
+      <div class="step" data-for="tantra"><h2 class="flat">{{steps.tantra.word}}, {{steps.tantra.pair}}</h2><p class="gloss">{{steps.tantra.gloss}}</p><p class="live">{{steps.tantra.text}}</p><label class="live">{{steps.tantra.control}}<input id="krama" type="range" min="0" max="1000" value="0"></label></div>
+      <div class="step" data-for="mantra"><h2 class="flat">{{steps.mantra.word}}, {{steps.mantra.pair}}</h2><p class="gloss">{{steps.mantra.gloss}}</p><p id="mtext" class="live" aria-live="polite">{{steps.mantra.text}}</p><button id="name" class="live"><i></i><b>{{yogini.name}}</b><span>{{steps.mantra.control}}</span></button><button id="release" class="key" hidden>{{steps.mantra.release}}</button></div>
+    </div>
+    <div id="ending" class="flatshow" aria-live="polite"><p class="line">{{ending.line}}</p><p class="note"><i lang="sa-Latn">{{ending.sanskrit}}</i><br>{{ending.source}}</p></div>
+  </section>
+  <details id="about"><summary>{{about.open}}</summary><ul>{{NOTES}}</ul></details>
+</main>
+<script type="application/json" id="words">{{WORDS}}</script>
+<script type="module" src="/js/main.js"></script>
+</body>
+</html>

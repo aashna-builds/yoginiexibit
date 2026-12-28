@@ -1,0 +1,42 @@
+{
+  "_read_me": "Every word on the site lives here. All drafts for Anushray. Edit, then restart: node serve.mjs",
+  "site_title": "Only the yantra remains",
+  "home": {
+    "title": "Only the yantra remains",
+    "lead": "This drawing is a working code. Scan it, and a yogini appears.",
+    "scan": "Scan it here",
+    "phone_hint": "Or point a phone camera at it.",
+    "scanning": "Reading the squares",
+    "read_ok": "Read. She is coming.",
+    "read_fail": "The code was still moving. Try again.",
+    "open_link": "Open her page",
+    "note": "A new drawing, not a traditional yantra."
+  },
+  "yogini": {
+    "name": "Śrī Aiṅgiṇī",
+    "devanagari": "श्री ऐङ्गिणी",
+    "spelling": "Spelling likely, not confirmed.",
+    "place": "Yogini temple, Bhedaghat, Madhya Pradesh"
+  },
+  "steps": {
+    "yantra": { "word": "Yantra", "pair": "Dharma", "gloss": "A device that holds, a diagram. What is established.", "text": "The code holds still. Press into it: it gives, then returns to its place." },
+    "tantra": { "word": "Tantra", "pair": "Krama", "gloss": "A loom, a warp. Step, order, succession.", "text": "The light leaves in order, from her feet to her crown. Draw her as slowly as you like.", "control": "Draw her" },
+    "mantra": { "word": "Mantra", "pair": "Karma", "gloss": "An instrument of thought, a sacred utterance. An act.", "text": "Press and hold her name. What you do leaves a mark.", "control": "Press and hold", "done": "One lamp of sixty-four is lit. It stays lit on this device.", "release": "Let her go" }
+  },
+  "ending": { "line": "Only the yantra remains.", "sanskrit": "yantraṃ tiṣṭhati kevalam", "source": "A scripture quoted in Abhinavagupta’s Tantrāloka, 13.231", "again": "Call her back" },
+  "about": {
+    "open": "About this drawing",
+    "close": "Close",
+    "notes": [
+      "This yantra is a new drawing, made for this page. We have not found a traditional yantra for her.",
+      "Reading yantra, tantra and mantra as dharma, krama and karma is our interpretation, not a teaching we found in a text.",
+      "Her figure is a new drawing too. A secondary source describes an elephant-headed yogini at Bhedaghat. We have not checked what she held, so her hands are empty. Her dress and ornaments are ours.",
+      "Some scholars treat the elephant-headed yogini as a goddess in her own right, not as a female Ganesha.",
+      "“Only the yantra remains” comes from a scripture that Abhinavagupta quotes in the Tantrāloka. The fuller line says: at that very moment he is freed; only the yantra remains. Yantra there probably means the body, as a machine. That is a reading, not a certainty.",
+      "The sixty-four lamps borrow an image from Tantrāloka 29.54, a garland of lamps. The number is worked out from eight by eight. The ring is not a plan of the temple.",
+      "Draft, translation unchecked: Tantrāloka 26.22 says a mantra that exists only as writing is without power. So this printed code is not a living mantra, and we use only her name.",
+      "All words here are drafts for Anushray Singh."
+    ]
+  },
+  "ui": { "sound_on": "Sound on", "sound_off": "Sound off", "back": "The yantra", "figure_alt": "A seated elephant-headed goddess drawn in dashes of amber light. She wears a tall crown, a bodice and a long pleated skirt. One leg is folded, one rests on a small lotus. Both hands are open and empty.", "code_alt": "A square code of amber light inside two rings of lotus petals and a ring of sixty-four small lamps." }
+}
